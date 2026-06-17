@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function Hero() {
   return (
     <section
@@ -34,27 +36,17 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Decorative visual */}
+        {/* Product image */}
         <div className="flex-1 flex justify-center">
-          <div style={{ position: "relative", width: 340, height: 420 }}>
-            <div style={{ position: "absolute", top: 0, left: 0, width: 260, height: 340, background: "#e8c8b8", borderRadius: "2px" }} />
-            <div style={{ position: "absolute", bottom: 0, right: 0, width: 200, height: 260, background: "#9cad9c", opacity: 0.4, borderRadius: "2px" }} />
-            <div style={{
-              position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)",
-              width: 220, height: 280,
-              background: "linear-gradient(160deg, #fdfaf7, #f5ede3)",
-              boxShadow: "0 20px 60px rgba(0,0,0,0.12)",
-              display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
-              borderRadius: "2px"
-            }}>
-              <div style={{ width: 60, height: 60, borderRadius: "50%", background: "#e8c8b8", marginBottom: 16, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8a7d74" strokeWidth="1.5">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                </svg>
-              </div>
-              <p style={{ fontFamily: "Georgia, serif", fontSize: "1.1rem", color: "#2c2c2c", fontWeight: 300, letterSpacing: "0.05em" }}>NUBECCA</p>
-              <p style={{ fontSize: "0.65rem", letterSpacing: "0.2em", color: "#9cad9c", marginTop: 4 }}>MEDICAL CARE</p>
-            </div>
+          <div style={{ position: "relative", width: "100%", maxWidth: 500, borderRadius: "4px", overflow: "hidden", boxShadow: "0 24px 64px rgba(0,0,0,0.10)" }}>
+            <Image
+              src="/母嬰-商品ＤＭ_3_1025_01.jpg"
+              alt="Nubecca Baby & Infant Product Line"
+              width={500}
+              height={620}
+              style={{ width: "100%", height: "auto", display: "block" }}
+              priority
+            />
           </div>
         </div>
       </div>
