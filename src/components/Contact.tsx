@@ -64,7 +64,7 @@ export default function Contact() {
           </p>
           <div style={{ marginTop: "2rem" }}>
             <p style={{ fontSize: "0.75rem", letterSpacing: "0.1em", color: "#2c2c2c", marginBottom: "0.25rem" }} className="uppercase">Email</p>
-            <p style={{ fontSize: "0.9rem", color: "#8a7d74" }}>partner@nubecca.com</p>
+            <p style={{ fontSize: "0.9rem", color: "#8a7d74" }}>contact@nubecca.com</p>
           </div>
         </div>
 

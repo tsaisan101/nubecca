@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
     if (process.env.RESEND_API_KEY && process.env.ADMIN_EMAIL) {
       const resend = new Resend(process.env.RESEND_API_KEY);
       await resend.emails.send({
-        from: "Nubecca <noreply@nubecca.com>",
+        from: "Nubecca <contact@nubecca.com>",
         to: process.env.ADMIN_EMAIL,
         subject: `New Inquiry from ${companyName}`,
         html: `
@@ -38,14 +38,14 @@ export async function POST(req: NextRequest) {
 
       // Send confirmation to inquirer
       await resend.emails.send({
-        from: "Nubecca <noreply@nubecca.com>",
+        from: "Nubecca <contact@nubecca.com>",
         to: email,
         subject: "We received your inquiry — Nubecca Medical",
         html: `
           <div style="font-family: Georgia, serif; max-width: 560px; margin: 0 auto; color: #2c2c2c;">
             <h2 style="font-weight: 300;">Thank you, ${fullName}.</h2>
             <p style="color: #8a7d74; line-height: 1.8;">We've received your inquiry from ${companyName} and will be in touch within 2 business days.</p>
-            <p style="color: #8a7d74; line-height: 1.8;">In the meantime, feel free to reach us at <a href="mailto:partner@nubecca.com" style="color: #2c2c2c;">partner@nubecca.com</a>.</p>
+            <p style="color: #8a7d74; line-height: 1.8;">In the meantime, feel free to reach us at <a href="mailto:contact@nubecca.com" style="color: #2c2c2c;">contact@nubecca.com</a>.</p>
             <p style="margin-top: 2rem; font-size: 0.85rem; color: #9cad9c; letter-spacing: 0.1em;">NUBECCA MEDICAL CARE</p>
           </div>
         `,
