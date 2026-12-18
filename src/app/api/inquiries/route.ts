@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { sql } from "@/lib/db";
 import { Resend } from "resend";
 
 export async function POST(req: NextRequest) {
@@ -11,9 +11,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
 
-    const inquiry = await prisma.inquiry.create({
-      data: { fullName, email, companyName, website: website || null, message: message || null },
-    });
+    const db = sql();
+    const rows = await db`
+      INSERT INTO "Inquiry" ("fullName", "email", "companyName", "website", "message")
+      VALUES (${fullName}, ${email}, ${companyName}, ${website || null}, ${message || null})
+      RETURNING "id"`;
+    const inquiry = { id: rows[0].id as string };
 
     // Send notification email to admin
     if (process.env.RESEND_API_KEY && process.env.ADMIN_EMAIL) {
